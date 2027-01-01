@@ -52,18 +52,20 @@
       const [y, m, day] = g("date").split("-").map(Number);
       when = y ? "by " + new Date(y, m - 1, day).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }) : "";
     }
-    return { type: g("type"), platforms: d.getAll("platform"), when, story: g("story"), budget: g("budget"), name: g("name"), email: g("email") };
+    return { type: g("type"), goal: g("goal"), business: g("business"), link: g("link"), platforms: d.getAll("platform"), when, story: g("story"), budget: g("budget"), name: g("name"), email: g("email") };
   };
 
   // Paragraphs of [text, isBlank] pieces. Blanks show on the page but are left out of what gets sent.
   const compose = a => {
     const p = [[["Dear Studio,"]]];
     p.push(a.type ? [[`I’d like to make ${a.type}.`]] : [["I’d like to make…", 1]]);
+    p.push(a.goal ? [[`I’d like it to ${a.goal}.`]] : [["I’d like it to…", 1]]);
     p.push(a.platforms.length ? [[`People will watch it on ${list(a.platforms)}.`]] : [["People will watch it on…", 1]]);
     p.push(a.when ? [[`I need it ${a.when}.`]] : [["I need it…", 1]]);
+    if (a.business || a.link) p.push([[a.business && a.link ? `My business is ${a.business} (${a.link}).` : a.business ? `My business is ${a.business}.` : `You can find me at ${a.link}`]]);
     if (a.story) p.push([[a.story]]);
     if (a.budget) p.push([[`My budget is around ${a.budget}.`]]);
-    p.push([["Could you send me pricing and availability?"]]);
+    p.push([["What would you suggest?"]]);
     p.push([[a.name || "Your name", !a.name], ["\n"], [a.email || "Your email", !a.email]]);
     return p;
   };
@@ -117,7 +119,7 @@
       try {
         const r = await fetch(cfg.formEndpoint, {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ _subject: `Film enquiry from ${a.name}`, name: a.name, email: a.email, type: a.type, platforms: a.platforms.join(", "), when: a.when, story: a.story, budget: a.budget, message: text }),
+          body: JSON.stringify({ _subject: `Film enquiry from ${a.name}`, name: a.name, email: a.email, type: a.type, goal: a.goal, business: a.business, link: a.link, platforms: a.platforms.join(", "), when: a.when, story: a.story, budget: a.budget, message: text }),
         });
         if (!r.ok) throw new Error(r.status);
         form.reset();

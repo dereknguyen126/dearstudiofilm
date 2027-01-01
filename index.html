@@ -36,7 +36,7 @@
 <main id="top">
   <section class="intro">
     <h1>Real people, in their own words</h1>
-    <p>Interview-led films by Derek Nguyen, a Vietnamese videographer in Melbourne.</p>
+    <p>I’m Derek, your friendly Vietnamese videographer in Melbourne. I’ll shoot, edit and help you publish your first social video.</p>
   </section>
 
   <section class="films" id="films" aria-label="Films">
@@ -97,19 +97,30 @@
   <section class="enquire" id="enquire">
     <div class="enquire-head">
       <h2>Now, a few questions for you</h2>
-      <p>Answer what you can. I’ll reply with pricing and availability.</p>
+      <p>This takes about two minutes. I’ll reply with a few deeper questions, then write a creative brief for your video. You’ll see the price before you commit to anything.</p>
     </div>
     <div class="desk">
       <form id="form" novalidate>
         <fieldset>
           <legend>What are we making?</legend>
-          <div class="chips" data-name="type">
+          <div class="chips">
+            <label><input type="radio" name="type" value="a business introduction"><span>Business introduction</span></label>
+            <label><input type="radio" name="type" value="a founder’s story"><span>Founder’s story</span></label>
+            <label><input type="radio" name="type" value="a customer story"><span>Customer story</span></label>
+            <label><input type="radio" name="type" value="short videos for social"><span>Short social videos</span></label>
             <label><input type="radio" name="type" value="a prewedding film"><span>Prewedding film</span></label>
             <label><input type="radio" name="type" value="an invitation video"><span>Invitation video</span></label>
-            <label><input type="radio" name="type" value="a brand introduction"><span>Brand introduction</span></label>
-            <label><input type="radio" name="type" value="a personal story"><span>Personal story</span></label>
-            <label><input type="radio" name="type" value="an event film"><span>Event</span></label>
             <label><input type="radio" name="type" value="something else"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What should it do for you?</legend>
+          <div class="chips">
+            <label><input type="radio" name="goal" value="help more people nearby find us"><span>Get us known</span></label>
+            <label><input type="radio" name="goal" value="bring in bookings or sales"><span>Bring in customers</span></label>
+            <label><input type="radio" name="goal" value="help people trust us"><span>Build trust</span></label>
+            <label><input type="radio" name="goal" value="launch something new"><span>Launch something</span></label>
+            <label><input type="radio" name="goal" value="keep a memory"><span>Keep a memory</span></label>
           </div>
         </fieldset>
         <fieldset>
@@ -136,8 +147,12 @@
           <label class="field" id="date-field" hidden><span>Date</span><input type="date" name="date"></label>
         </fieldset>
         <fieldset>
-          <legend>Who’s in it, and what’s the story?</legend>
-          <label class="field"><span>A few lines is plenty (optional)</span><textarea name="story" rows="4"></textarea></label>
+          <legend>Tell me a little about you</legend>
+          <div class="two">
+            <label class="field"><span>Business name (if there is one)</span><input type="text" name="business" autocomplete="organization"></label>
+            <label class="field"><span>Instagram or website (optional)</span><input type="text" name="link" autocomplete="off"></label>
+          </div>
+          <label class="field"><span>What’s the story? A few lines is plenty (optional)</span><textarea name="story" rows="4"></textarea></label>
           <label class="field"><span>Budget, if you have one in mind (optional)</span><input type="text" name="budget" autocomplete="off"></label>
         </fieldset>
         <fieldset>

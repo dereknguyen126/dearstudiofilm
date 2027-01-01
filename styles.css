@@ -40,7 +40,7 @@ video,img{display:block}
 
 .intro{text-align:center;padding:clamp(36px,6vh,72px) var(--gut) clamp(32px,5vh,56px)}
 .intro h1{font-size:clamp(38px,4.6vw,64px);line-height:1.06}
-.intro p{color:var(--soft);margin:18px auto 0;max-width:25em}
+.intro p{color:var(--soft);margin:18px auto 0;max-width:31em}
 
 .films{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px);padding:0 var(--gut)}
 .frame{position:relative;display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:#ddd;aspect-ratio:16/10}
@@ -94,6 +94,7 @@ legend{padding:0;font-size:24px;line-height:1.2;margin-bottom:16px}
 .field em:empty{display:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .two .field+.field{margin-top:0}
+.two+.field{margin-top:18px}
 .trap{position:absolute;left:-9999px}
 
 .letter{position:sticky;top:92px;background:var(--wine);color:var(--cream);border-radius:20px;padding:clamp(26px,3vw,42px)}
@@ -122,6 +123,31 @@ dialog[open]{display:grid;gap:16px;justify-items:center}
 dialog :focus-visible{outline-color:#fff}
 .player-bar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .player-bar h2{font-size:24px}
+
+/* Detailed form */
+.more{max-width:760px;margin:0 auto;padding:0 var(--gut) var(--gap)}
+.more-head{padding:clamp(28px,6vh,64px) 0 36px}
+.more-head h1{font-size:clamp(36px,4.6vw,56px);line-height:1.06}
+.more-head p{color:var(--soft);margin-top:16px;max-width:34em}
+.more form{background:none;padding:0;gap:16px}
+.card{background:var(--white);border-radius:20px;padding:clamp(24px,4vw,44px);display:grid;gap:34px}
+.card>h2{font-size:28px;line-height:1.15}
+.q{display:grid;gap:10px;min-width:0}
+.q>label,.q>legend{font:700 17px/1.4 var(--sans);letter-spacing:.005em;margin:0;text-wrap:pretty;font-variation-settings:normal}
+.q>legend{margin-bottom:10px}
+.q .hint{margin:0}
+.q legend+.hint{margin:-4px 0 12px}
+.q input:not([type=radio],[type=checkbox]),.q textarea{width:100%;min-height:50px;padding:12px 16px;border:1px solid transparent;border-radius:12px;background:var(--paper);font-size:16px}
+.q textarea{resize:vertical;min-height:96px}
+.q :is(input,textarea):focus{outline:2px solid var(--ink);background:#fff}
+.q [aria-invalid=true]{border-color:#a3152a}
+.q em{font-style:normal;font-size:14px;color:#a3152a}
+.q em:empty{display:none}
+.finish{background:var(--wine);color:var(--cream);border-radius:20px;padding:clamp(24px,4vw,44px);display:grid;gap:14px;justify-items:start}
+.finish h2{font-size:28px}
+.finish .btn{min-height:52px;font-size:16px;padding:0 28px;margin-top:6px}
+.finish textarea{width:100%;min-height:200px;border:0;border-radius:12px;padding:16px;background:#fff;color:var(--ink);font-size:16px}
+.finish :focus-visible{outline-color:var(--cream)}
 
 @media (max-width:860px){
   .desk{grid-template-columns:1fr}
