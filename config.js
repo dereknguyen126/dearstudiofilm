@@ -2,7 +2,7 @@
 window.DEAR_STUDIO = {
   // A form service address that accepts JSON, e.g. "https://formspree.io/f/xxxxxxx".
   // Enquiries then arrive in your inbox without the visitor leaving the site.
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/mgayqbnn",
 
   // Or a public email address. The visitor's own mail app opens with the letter written.
   email: "",

@@ -32,7 +32,7 @@
   };
   const status = el("p", { id: "more-status", role: "status" });
   const online = !!cfg.formEndpoint;
-  const send = el("button", { className: "btn cream", type: "submit", textContent: online ? "Send my answers" : "Copy my answers" });
+  const send = el("button", { className: "btn cream", type: "submit", textContent: online ? "Submit" : "Copy my answers" });
   form.append(...window.DS_QUESTIONS.map(s => el("section", { className: "card" }, el("h2", { textContent: s.title }), ...s.items.map(field))),
     el("label", { className: "trap", "aria-hidden": "true" }, "Leave this empty", el("input", { type: "text", name: "_gotcha", tabIndex: -1, autocomplete: "off" })),
     el("section", { className: "finish" }, el("h2", { textContent: "That’s everything" }),
@@ -71,9 +71,9 @@
       send.disabled = true; status.textContent = "Sending…";
       try {
         const r = await fetch(cfg.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ _subject: `Video answers from ${a.business}`, name: a.name, email: a.email, message: text }) });
+          body: JSON.stringify({ subject: `Video answers from ${a.business}`, name: a.name, email: a.email, message: text }) });
         if (!r.ok) throw 0;
-        store.clear(); status.textContent = "Answers sent. Your creative brief is next."; send.hidden = true;
+        store.clear(); status.textContent = "Submitted, thank you. Your creative brief is next."; send.hidden = true;
       } catch { status.textContent = "That didn’t send. Your answers are saved here, so please try again."; }
       send.disabled = false;
     } else {

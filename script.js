@@ -119,7 +119,7 @@
       try {
         const r = await fetch(cfg.formEndpoint, {
           method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ _subject: `Film enquiry from ${a.name}`, name: a.name, email: a.email, type: a.type, goal: a.goal, business: a.business, link: a.link, platforms: a.platforms.join(", "), when: a.when, story: a.story, budget: a.budget, message: text }),
+          body: JSON.stringify({ subject: `Film enquiry from ${a.name}`, name: a.name, email: a.email, type: a.type, goal: a.goal, business: a.business, link: a.link, platforms: a.platforms.join(", "), when: a.when, story: a.story, budget: a.budget, message: text }),
         });
         if (!r.ok) throw new Error(r.status);
         form.reset();
